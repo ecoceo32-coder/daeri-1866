@@ -836,8 +836,9 @@ input[type="range"]::-moz-range-thumb {
   .hero { min-height: 0; padding-top: calc(var(--header-h) + 44px); }
   .hero-shade {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.94) 40%, rgba(255, 255, 255, 0.87) 60%, rgba(255, 255, 255, 0.58) 76%, rgba(255, 255, 255, 0.32) 88%, rgba(255, 255, 255, 0.96) 100%);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.95) 46%, rgba(255, 255, 255, 0.91) 64%, rgba(255, 255, 255, 0.6) 79%, rgba(255, 255, 255, 0.34) 90%, rgba(255, 255, 255, 0.96) 100%);
   }
+  .hero-note { color: var(--muted); }
   .hero-bg { object-position: 62% 42%; }
   .earn-card { max-width: 480px; }
   .split-head { grid-template-columns: 1fr; gap: 30px; }
