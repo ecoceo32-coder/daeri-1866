@@ -836,8 +836,8 @@ input[type="range"]::-moz-range-thumb {
   .hero { min-height: 0; padding-top: calc(var(--header-h) + 44px); }
   .hero-shade {
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.93) 44%, rgba(255, 255, 255, 0.78) 72%, rgba(247, 251, 254, 0.95) 100%),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.45));
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.94) 28%, rgba(255, 255, 255, 0.86) 46%, rgba(255, 255, 255, 0.62) 66%, rgba(255, 255, 255, 0.7) 82%, rgba(247, 251, 254, 0.96) 100%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2));
   }
   .hero-bg { object-position: 62% 42%; }
   .earn-card { max-width: 480px; }
