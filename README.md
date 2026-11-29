@@ -17,12 +17,15 @@ daeri-1866-xrp/
 ├── store.js        # localStorage 접수 저장소 (index/admin 공용)
 ├── app.js          # 계산기·폼 검증·모달
 ├── admin.js        # 어드민 동작 + 백엔드 API 스펙 주석
-├── styles.css      # 공용 스타일 (다크 · 골드/블루)
+├── styles.css      # 공용 스타일 (v2 라이트 톤 · 화이트/스카이그레이 + 오션블루·앰버 포인트)
 ├── favicon.svg
 ├── robots.txt / .nojekyll
 ├── img/
-│   ├── hero-sedan.jpg   # 히어로(야경 블랙 세단) 270KB
-│   └── xrp-gold.jpg     # 골드/블루 XRP 비주얼 — 계산기 결과 패널 배경
+│   ├── hero-bright-drive.jpg  # 히어로(밝은 해안 고속도로·화이트 세단) 175KB
+│   ├── service-chauffeur.jpg  # 서비스 섹션(문을 열어 주는 전문 기사) 134KB
+│   ├── xrp-reward-light.jpg   # 적립 섹션·계산기 배경(스마트폰 리워드 그래프) 89KB
+│   ├── hero-sedan.jpg         # (이전 다크 테마 히어로 · 미사용 보관)
+│   └── xrp-gold.jpg           # (이전 다크 테마 비주얼 · 미사용 보관)
 ├── shots/               # 데스크톱·모바일 검증 스크린샷
 └── verify.py            # 로컬 검증 스크립트(개발용, 배포 불필요)
 ```
