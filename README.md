@@ -1,5 +1,9 @@
 # 국가대표 1866-0000 · 리플 주는 대리운전 — 웹사이트 / 웹앱
 
+**라이브:** https://ecoceo32-coder.github.io/daeri-1866/ (GitHub Pages · `gh-pages` 브랜치)
+어드민: https://ecoceo32-coder.github.io/daeri-1866/admin.html (데모 잠금 비밀번호 `1866`)
+저장소: https://github.com/ecoceo32-coder/daeri-1866 (public)
+
 `work/wix_my_site_6_분석.md`의 국가대표 대리운전 강점(20년 업력, KB손해보험 100% 가입, 법인 후불·세금계산서, 일일기사·골프·VIP 의전)을 계승하고,
 대표번호 **1866-0000**과 **「리플(XRP) 주는 대리운전」** 브랜딩을 전면에 세운 단일 페이지 사이트 + 접수 웹앱입니다.
 
