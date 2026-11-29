@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>접수 관리 · 국가대표 1866-0000 리플 주는 대리운전 (데모 어드민)</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script src="./config.js"></script>
+<style>
+  :root{
+    --ink:#101728; --ink-2:#3c4a63; --muted:#6b7a92; --line:#e3e8f0;
+    --paper:#f6f8fb; --card:#fff; --gold:#c9962f; --gold-bg:#fdf6e6;
+    --blue:#2f5fe0; --green:#0f8a5f; --red:#d24b4b;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p,dl,dd,dt{margin:0}
+  button{font:inherit}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  header.top{
+    background:#0b1220; color:#fff; padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .top-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{
+    display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;
+  }
+  .logo .mk{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#ffe6a3,#c9962f);color:#1a1305;font-size:12px;font-weight:900;
+  }
+  .logo small{display:block;font-size:11.5px;font-weight:600;color:#9aa6bd;letter-spacing:0}
+  .top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .tbtn{
+    display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+    color:#e9eef7;font-size:13.5px;font-weight:700;cursor:pointer;
+  }
+  .tbtn:hover{background:rgba(255,255,255,.12)}
+  .tbtn.gold{background:linear-gradient(135deg,#ffe6a3,#e0b055);color:#20180a;border:0}
+  .tbtn.gold:hover{filter:brightness(1.05)}
+
+  main{padding:26px 0 60px}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .page-head h1{font-size:23px;font-weight:800;letter-spacing:-.03em}
+  .page-head p{color:var(--muted);font-size:13.5px;margin-top:4px}
+  .badge-demo{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+    background:var(--gold-bg);color:#8a6512;border:1px solid #f0dcb0;font-size:12px;font-weight:800;
+  }
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;
+  }
+  .stat .k{font-size:12.5px;color:var(--muted);font-weight:700}
+  .stat .v{font-size:26px;font-weight:900;letter-spacing:-.03em;margin-top:4px}
+  .stat .v small{font-size:13px;font-weight:700;color:var(--muted);margin-left:3px}
+  .stat.gold .v{color:var(--gold)}
+  .stat.wait .v{color:#c07a12}
+  .stat.done .v{color:var(--green)}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .toolbar{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfcfe;
+  }
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  }
+  .chip:hover{border-color:#c8d2e2;background:#f4f7fb}
+  .chip[aria-pressed="true"]{background:#101728;color:#fff;border-color:#101728}
+  .search{margin-left:auto;position:relative}
+  .search input{
+    width:230px;padding:9px 13px 9px 34px;border-radius:10px;border:1px solid var(--line);
+    background:#fff;font:inherit;font-size:13.5px;
+  }
+  .search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,150,47,.15)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:900px}
+  th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.8px}
+  thead th{
+    background:#f7f9fc;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    font-weight:800;position:sticky;top:0;z-index:1;
+  }
+  tbody tr:hover{background:#fbfcfe}
+  tbody tr:last-child td{border-bottom:0}
+  td.id{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .type{
+    display:inline-block;padding:3px 9px;border-radius:7px;font-size:11.5px;font-weight:800;white-space:nowrap;
+  }
+  .type.call{background:#eef3ff;color:#2f5fe0}
+  .type.corporate{background:#f2ecff;color:#6b3fd0}
+  .type.xrp{background:var(--gold-bg);color:#8a6512}
+  td .who{font-weight:700}
+  td .who span{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+  .summary{max-width:280px;color:var(--ink-2);font-size:13px;line-height:1.5}
+  td time{color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .status{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    font-size:12px;font-weight:800;white-space:nowrap;
+  }
+  .status.pending{background:#fff4e2;color:#a96a09;border:1px solid #f3ddb8}
+  .status.paid{background:#e8f7ef;color:#0f7a54;border:1px solid #c4e9d7}
+  .status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .mini{
+    padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  }
+  .mini:hover{background:#f4f7fb;border-color:#c8d2e2}
+  .mini.primary{background:#101728;color:#fff;border-color:#101728}
+  .mini.primary:hover{background:#1c2740}
+  .mini.danger{color:var(--red);border-color:#f2cccc}
+  .mini.danger:hover{background:#fdf1f1}
+
+  .empty{padding:64px 20px;text-align:center;color:var(--muted)}
+  .empty h3{font-size:17px;color:var(--ink-2);margin-bottom:6px}
+  .empty p{font-size:13.5px;margin-bottom:18px}
+  .empty .btn{
+    display:inline-block;padding:11px 20px;border-radius:11px;border:0;cursor:pointer;
+    background:#101728;color:#fff;font-weight:800;font-size:14px;
+  }
+
+  .hintbar{
+    margin-top:14px;padding:14px 16px;border-radius:12px;background:#fff;border:1px dashed #d5deea;
+    font-size:12.5px;color:var(--muted);line-height:1.7;
+  }
+  .hintbar b{color:var(--ink-2)}
+  code{background:#eef2f8;padding:1px 6px;border-radius:5px;font-size:12px;color:#33415a}
+
+  /* 잠금 화면 */
+  .lock{
+    position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+    background:rgba(9,14,24,.92);backdrop-filter:blur(8px);
+  }
+  .lock[hidden]{display:none}
+  .lock-card{
+    width:min(400px,100%);background:#fff;border-radius:20px;padding:30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.4);text-align:center;
+  }
+  .lock-card .mk{
+    width:52px;height:52px;border-radius:15px;margin:0 auto 16px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#ffe6a3,#c9962f);color:#1a1305;font-weight:900;font-size:14px;
+  }
+  .lock-card h2{font-size:19px;font-weight:800;letter-spacing:-.03em}
+  .lock-card p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .lock-card input{
+    width:100%;margin-top:18px;padding:13px 15px;border-radius:11px;border:1px solid var(--line);
+    font:inherit;font-size:16px;text-align:center;letter-spacing:.2em;
+  }
+  .lock-card input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,150,47,.15)}
+  .lock-card .btn{
+    width:100%;margin-top:12px;padding:13px;border-radius:11px;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#ffe6a3,#e0b055);color:#20180a;font-weight:900;font-size:15px;
+  }
+  .lock-card .note{margin-top:14px;font-size:11.5px;color:#8b98ae;line-height:1.6}
+  .lock-err{color:var(--red);font-size:12.5px;font-weight:700;margin-top:10px;min-height:18px}
+
+  /* 상세 모달 */
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(9,14,24,.6)}
+  .modal.open{display:flex}
+  .modal-card{
+    width:min(560px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:18px;
+    padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);
+  }
+  .modal-card h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .modal-card .sub{font-size:13px;color:var(--muted);margin-top:4px}
+  .detail{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .detail .d-row{display:flex;gap:16px;padding:11px 15px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .detail .d-row:last-child{border-bottom:0}
+  .detail .d-row dt{width:130px;flex:none;color:var(--muted);font-weight:700}
+  .detail .d-row dd{font-weight:600;word-break:break-all}
+  .modal-actions{display:flex;gap:8px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
+
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);z-index:70;
+    background:#101728;color:#fff;padding:12px 20px;border-radius:11px;font-size:13.5px;font-weight:700;
+    opacity:0;pointer-events:none;transition:.2s;box-shadow:0 16px 40px rgba(0,0,0,.3);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:860px){
+    .stats{grid-template-columns:1fr 1fr}
+    .search{margin-left:0;width:100%}
+    .search input{width:100%}
+    .top-actions{width:100%}
+    th,td{padding:11px 12px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="./index.html">
+      <span class="mk" aria-hidden="true">1866</span>
+      <span>접수 관리<small>국가대표 1866-0000 · 리플 주는 대리운전</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="tbtn" href="./index.html">← 사이트로</a>
+      <button class="tbtn" type="button" id="refreshBtn">새로고침</button>
+      <button class="tbtn gold" type="button" id="exportBtn">CSV 내보내기</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>접수 내역</h1>
+      <p>개인 호출 · 법인 상담 · 포인트→XRP 교환 신청을 한 화면에서 확인하고 처리 상태를 바꿀 수 있습니다.</p>
+    </div>
+    <span class="badge-demo">데모 어드민 · 브라우저 저장소 기반</span>
+  </div>
+
+  <section class="stats" aria-label="접수 현황">
+    <div class="stat"><div class="k">전체 접수</div><div class="v" id="statAll">0<small>건</small></div></div>
+    <div class="stat wait"><div class="k">처리 대기</div><div class="v" id="statPending">0<small>건</small></div></div>
+    <div class="stat done"><div class="k">지급·처리 완료</div><div class="v" id="statPaid">0<small>건</small></div></div>
+    <div class="stat gold"><div class="k">포인트 교환 신청</div><div class="v" id="statXrp">0<small>건</small></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="필터">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="call" aria-pressed="false">개인 호출</button>
+        <button class="chip" type="button" data-filter="corporate" aria-pressed="false">법인</button>
+        <button class="chip" type="button" data-filter="xrp" aria-pressed="false">포인트 교환</button>
+        <button class="chip" type="button" data-filter="pending" aria-pressed="false">대기</button>
+        <button class="chip" type="button" data-filter="paid" aria-pressed="false">지급완료</button>
+      </div>
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21" stroke-linecap="round"/></svg>
+        <input type="search" id="searchInput" placeholder="접수번호·이름·연락처 검색" aria-label="접수 내역 검색">
+      </div>
+    </div>
+
+    <div class="table-scroll" id="tableWrap" hidden>
+      <table>
+        <caption class="sr-only" style="position:absolute;left:-9999px">접수 내역 목록</caption>
+        <thead>
+          <tr>
+            <th scope="col">접수번호</th>
+            <th scope="col">구분</th>
+            <th scope="col">신청자</th>
+            <th scope="col">연락처</th>
+            <th scope="col">내용</th>
+            <th scope="col">접수일시</th>
+            <th scope="col">상태</th>
+            <th scope="col">관리</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="empty" id="emptyState">
+      <h3>아직 접수된 내역이 없습니다</h3>
+      <p>사이트의 신청 폼에서 접수하거나, 화면 확인용 샘플 데이터를 넣어 볼 수 있습니다.</p>
+      <button class="btn" type="button" id="seedBtn">샘플 데이터 3건 넣기</button>
+    </div>
+  </section>
+
+  <div class="hintbar">
+    <b>백엔드 연동 메모</b> — 지금은 같은 브라우저의 <code>localStorage</code>만 사용합니다. 실제 운영 시에는 아래 스펙대로 API를 붙이면 됩니다.
+    <br>· <code>GET /api/requests?type=&amp;status=&amp;q=</code> 목록 / <code>PATCH /api/requests/:id</code> <code>{status:"paid"}</code> 상태 변경
+    <br>· <code>POST /api/requests</code> 사이트 폼 접수 / <code>DELETE /api/requests/:id</code> 삭제 · 모든 요청에 관리자 인증(세션 또는 Bearer 토큰) 필요
+  </div>
+</main>
+
+<!-- 잠금 화면 -->
+<div class="lock" id="lockScreen">
+  <div class="lock-card">
+    <div class="mk" aria-hidden="true">1866</div>
+    <h2>관리자 화면</h2>
+    <p>접수 내역에는 고객의 연락처와 지갑주소가 들어 있습니다.<br>비밀번호를 입력해 주세요.</p>
+    <input type="password" id="passInput" inputmode="numeric" autocomplete="off" placeholder="비밀번호" aria-label="관리자 비밀번호">
+    <p class="lock-err" id="lockErr" role="alert"></p>
+    <button class="btn" type="button" id="unlockBtn">들어가기</button>
+    <p class="note">데모용 잠금입니다(기본 1866). 실제 운영에서는 서버 인증으로 교체해야 하며, 이 화면만으로는 접근이 안전하지 않습니다.</p>
+  </div>
+</div>
+
+<!-- 상세 모달 -->
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-card">
+    <h3 id="detailTitle">접수 상세</h3>
+    <p class="sub" id="detailSub"></p>
+    <dl class="detail" id="detailBody"></dl>
+    <div class="modal-actions">
+      <button class="mini" type="button" id="detailClose">닫기</button>
+      <button class="mini primary" type="button" id="detailToggle">상태 변경</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./store.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>
