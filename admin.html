@@ -69,6 +69,19 @@
   .stat.wait .v{color:#c07a12}
   .stat.done .v{color:var(--green)}
 
+  /* 구분별·신규 접수 카운트 */
+  .typebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-6px 0 18px}
+  .typebar .tb{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink-2);
+  }
+  .typebar .tb b{font-weight:800;color:var(--muted);font-size:12px}
+  .typebar .tb .num{font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink);font-size:13.5px}
+  .typebar .tb.new{background:var(--gold-bg);border-color:#f0dcb0;color:#8a6512}
+  .typebar .tb.new b{color:#8a6512}
+  .typebar .tb.new .num{color:#8a6512}
+  .typebar .tb .u{font-weight:600;color:var(--muted);font-size:11.5px}
+
   .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
   .toolbar{
     display:flex;gap:10px;align-items:center;flex-wrap:wrap;
@@ -90,7 +103,7 @@
   .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
 
   .table-scroll{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;min-width:900px}
+  table{width:100%;border-collapse:collapse;min-width:1000px}
   th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.8px}
   thead th{
     background:#f7f9fc;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
@@ -126,6 +139,9 @@
   .mini.primary:hover{background:#1c2740}
   .mini.danger{color:var(--red);border-color:#f2cccc}
   .mini.danger:hover{background:#fdf1f1}
+  .mini.copy{background:var(--gold-bg);color:#8a6512;border-color:#f0dcb0}
+  .mini.copy:hover{background:#fbeecb;border-color:#e8cf94}
+  .mini.copy.copied{background:#e8f7ef;color:#0f7a54;border-color:#c4e9d7}
 
   .empty{padding:64px 20px;text-align:center;color:var(--muted)}
   .empty h3{font-size:17px;color:var(--ink-2);margin-bottom:6px}
@@ -195,6 +211,7 @@
 
   @media (max-width:860px){
     .stats{grid-template-columns:1fr 1fr}
+    .typebar{margin-top:0}
     .search{margin-left:0;width:100%}
     .search input{width:100%}
     .top-actions{width:100%}
@@ -233,6 +250,13 @@
     <div class="stat done"><div class="k">지급·처리 완료</div><div class="v" id="statPaid">0<small>건</small></div></div>
     <div class="stat gold"><div class="k">포인트 교환 신청</div><div class="v" id="statXrp">0<small>건</small></div></div>
   </section>
+
+  <div class="typebar" aria-label="구분별·신규 접수 현황">
+    <span class="tb new"><b>신규</b> <span class="num" id="statNew">0</span>건 <span class="u">최근 24시간</span></span>
+    <span class="tb"><b>개인 호출</b> <span class="num" id="statCall">0</span>건</span>
+    <span class="tb"><b>법인</b> <span class="num" id="statCorp">0</span>건</span>
+    <span class="tb"><b>포인트 교환</b> <span class="num" id="statXrpType">0</span>건</span>
+  </div>
 
   <section class="panel">
     <div class="toolbar">
@@ -303,6 +327,7 @@
     <p class="sub" id="detailSub"></p>
     <dl class="detail" id="detailBody"></dl>
     <div class="modal-actions">
+      <button class="mini copy" type="button" id="detailCopy" hidden>📋 관제용 복사</button>
       <button class="mini" type="button" id="detailClose">닫기</button>
       <button class="mini primary" type="button" id="detailToggle">상태 변경</button>
     </div>

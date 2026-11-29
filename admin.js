@@ -76,6 +76,83 @@
     return { main: d.name || '-', sub: d.exchange || '' };
   }
 
+  /* ---------------- 관제 프로그램 수기 입력용 문구 ---------------- */
+  /* 예상요금: 접수 데이터에 금액이 있으면 그 값을, 없으면 '-' */
+  function feeOf(d) {
+    var v = d.estimateFee != null ? d.estimateFee : (d.fee != null ? d.fee : d.amount);
+    if (v == null || String(v).trim() === '') return '-';
+    var n = Number(String(v).replace(/[^0-9.]/g, ''));
+    if (!isFinite(n) || n <= 0) return String(v);
+    return fmt(n) + '원';
+  }
+
+  /* [출발지] → [도착지] / 연락처: [전화번호] / 차종·비고: [내용] / 예상요금: [금액] */
+  function controlText(rec) {
+    var d = rec.data || {};
+    var car = d.car || d.carType || '';
+    var memo = d.memo || '';
+    var carMemo = [car, memo].filter(function (x) { return String(x == null ? '' : x).trim(); }).join(' · ') || '-';
+    return (d.from || '-') + ' → ' + (d.to || '-') +
+      ' / 연락처: ' + (d.phone || '-') +
+      ' / 차종·비고: ' + carMemo +
+      ' / 예상요금: ' + feeOf(d);
+  }
+
+  /* HTTP·구형 모바일 대비: clipboard API → textarea fallback */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);   // iOS
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return legacyCopy(text); }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function copyControl(id, btn) {
+    var rec = findRec(id);
+    if (!rec) return;
+    var text = controlText(rec);
+    copyText(text).then(function (ok) {
+      if (!ok) {
+        toast('복사에 실패했습니다. 상세 화면의 문구를 직접 선택해 주세요.');
+        return;
+      }
+      toast('관제용 문구를 복사했습니다.');
+      if (!btn) return;
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+      btn.textContent = '✅ 복사됨';
+      btn.classList.add('copied');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.textContent = btn.getAttribute('data-label');
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  }
+
   /* ---------------- 데이터 ---------------- */
   function load() {
     state.items = STORE.all();
@@ -89,6 +166,17 @@
     $('#statPending').innerHTML = fmt(items.filter(function (r) { return r.status !== 'paid'; }).length) + '<small>건</small>';
     $('#statPaid').innerHTML = fmt(items.filter(function (r) { return r.status === 'paid'; }).length) + '<small>건</small>';
     $('#statXrp').innerHTML = fmt(items.filter(function (r) { return r.type === 'xrp'; }).length) + '<small>건</small>';
+
+    // 신규(최근 24시간) + 구분별 카운트 — 상단에서 한눈에
+    var now = Date.now();
+    var isNew = function (r) {
+      var t = new Date(r.createdAt).getTime();
+      return isFinite(t) && now - t <= 24 * 3600000;
+    };
+    $('#statNew').textContent = fmt(items.filter(isNew).length);
+    $('#statCall').textContent = fmt(items.filter(function (r) { return r.type === 'call'; }).length);
+    $('#statCorp').textContent = fmt(items.filter(function (r) { return r.type === 'corporate'; }).length);
+    $('#statXrpType').textContent = fmt(items.filter(function (r) { return r.type === 'xrp'; }).length);
   }
 
   function filtered() {
@@ -142,6 +230,9 @@
         '<td><time datetime="' + esc(rec.createdAt) + '">' + fmtDate(rec.createdAt) + '</time></td>' +
         '<td><span class="status ' + (paid ? 'paid' : 'pending') + '">' + (paid ? '지급완료' : '대기') + '</span></td>' +
         '<td><div class="row-actions">' +
+          (rec.type === 'call'
+            ? '<button class="mini copy" type="button" data-act="copy" data-id="' + esc(rec.id) + '">📋 관제용 복사</button>'
+            : '') +
           '<button class="mini primary" type="button" data-act="toggle" data-id="' + esc(rec.id) + '">' + (paid ? '대기로' : '지급완료') + '</button>' +
           '<button class="mini" type="button" data-act="detail" data-id="' + esc(rec.id) + '">상세</button>' +
           '<button class="mini danger" type="button" data-act="delete" data-id="' + esc(rec.id) + '">삭제</button>' +
@@ -215,6 +306,18 @@
     }).join('');
     $('#detailToggle').textContent = rec.status === 'paid' ? '대기로 되돌리기' : '지급완료로 변경';
     $('#detailToggle').setAttribute('data-id', rec.id);
+
+    // 대리운전 호출(개인) 건은 상세에서도 관제용 복사
+    var copyBtn = $('#detailCopy');
+    if (rec.type === 'call') {
+      copyBtn.hidden = false;
+      copyBtn.setAttribute('data-id', rec.id);
+      copyBtn.setAttribute('data-label', '📋 관제용 복사');
+      copyBtn.textContent = '📋 관제용 복사';
+      copyBtn.classList.remove('copied');
+    } else {
+      copyBtn.hidden = true;
+    }
     $('#detailModal').classList.add('open');
   }
 
@@ -255,7 +358,7 @@
     var samples = [
       {
         id: 'CALL-20261129-001', type: 'call', status: 'pending', createdAt: new Date(now - 42 * 60000).toISOString(),
-        data: { name: '김민수', phone: '010-2451-7788', from: '강남역 5번 출구', to: '잠실 레이크팰리스', when: '', people: '1~2명', memo: '짐이 많아 트렁크 넓은 차량 요청' }
+        data: { name: '김민수', phone: '010-2451-7788', from: '강남역 5번 출구', to: '잠실 레이크팰리스', when: '', people: '1~2명', estimateFee: 25000, memo: '짐이 많아 트렁크 넓은 차량 요청' }
       },
       {
         id: 'BIZ-20261129-001', type: 'corporate', status: 'pending', createdAt: new Date(now - 3 * 3600000).toISOString(),
@@ -329,11 +432,13 @@
       if (act === 'toggle') toggleStatus(id);
       else if (act === 'detail') openDetail(id);
       else if (act === 'delete') removeRec(id);
+      else if (act === 'copy') copyControl(id, btn);
     });
 
     $('#detailClose').addEventListener('click', closeDetail);
     $('#detailModal').addEventListener('click', function (e) { if (e.target === this) closeDetail(); });
     $('#detailToggle').addEventListener('click', function () { toggleStatus(this.getAttribute('data-id')); });
+    $('#detailCopy').addEventListener('click', function () { copyControl(this.getAttribute('data-id'), this); });
     window.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeDetail();
     });
