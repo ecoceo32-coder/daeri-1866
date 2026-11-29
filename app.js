@@ -253,6 +253,8 @@
         var field = $('#xrp-points');
         if (field) {
           field.value = Math.round(update.lastTotal || 0);
+          // 화면의 '교환 예상'과 검증 상태를 같이 갱신
+          field.dispatchEvent(new Event('input', { bubbles: true }));
           setTimeout(function () { field.focus(); }, 420);
         }
         toast('계산한 포인트를 교환 신청서에 채웠습니다.');
