@@ -13,7 +13,7 @@
 daeri-1866-xrp/
 ├── index.html      # 메인 랜딩 + 계산기 + 신청 폼(3탭) + 접수 모달
 ├── admin.html      # 데모 어드민(접수 목록·검색·상태 변경·CSV)
-├── config.js       # ★ 브랜드명·대표번호·적립률·전환비율·첫 이용 보너스
+├── config.js       # ★ 브랜드명·대표번호·적립률·포인트 가치·참고 시세·첫 이용 보너스
 ├── store.js        # localStorage 접수 저장소 (index/admin 공용)
 ├── app.js          # 계산기·폼 검증·모달
 ├── admin.js        # 어드민 동작 + 백엔드 API 스펙 주석
