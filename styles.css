@@ -286,7 +286,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* 히어로 우측 적립 카드 */
 .earn-card {
   position: relative; border-radius: 26px; padding: 28px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.965);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-lg);
   -webkit-backdrop-filter: blur(10px);
