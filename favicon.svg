@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="국가대표 1866-0000">
-  <rect width="64" height="64" rx="15" fill="#0b1220"/>
-  <path d="M32 10l14 8v14c0 9-6 15.5-14 18-8-2.5-14-9-14-18V18l14-8z" fill="none" stroke="#f2c14e" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M25 32.5l5 5 9.5-11" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="15" fill="#0ea5e9"/>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 10l14 8v14c0 9-6 15.5-14 18-8-2.5-14-9-14-18V18l14-8z" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M25 32.5l5 5 9.5-11" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

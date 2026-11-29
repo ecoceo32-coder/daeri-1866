@@ -12,17 +12,20 @@
 ```
 daeri-1866-xrp/
 ├── index.html      # 메인 랜딩 + 계산기 + 신청 폼(3탭) + 접수 모달
-├── admin.html      # 데모 어드민(접수 목록·검색·상태 변경·CSV)
+├── admin.html      # 데모 어드민(신규/구분별 카운트·접수 목록·검색·상태 변경·CSV·관제용 1클릭 복사)
 ├── config.js       # ★ 브랜드명·대표번호·적립률·포인트 가치·참고 시세·첫 이용 보너스
 ├── store.js        # localStorage 접수 저장소 (index/admin 공용)
 ├── app.js          # 계산기·폼 검증·모달
 ├── admin.js        # 어드민 동작 + 백엔드 API 스펙 주석
-├── styles.css      # 공용 스타일 (다크 · 골드/블루)
+├── styles.css      # 공용 스타일 (v2 라이트 톤 · 화이트/스카이그레이 + 오션블루·앰버 포인트)
 ├── favicon.svg
 ├── robots.txt / .nojekyll
 ├── img/
-│   ├── hero-sedan.jpg   # 히어로(야경 블랙 세단) 270KB
-│   └── xrp-gold.jpg     # 골드/블루 XRP 비주얼 — 계산기 결과 패널 배경
+│   ├── hero-bright-drive.jpg  # 히어로(밝은 해안 고속도로·화이트 세단) 175KB
+│   ├── service-chauffeur.jpg  # 서비스 섹션(문을 열어 주는 전문 기사) 134KB
+│   ├── xrp-reward-light.jpg   # 적립 섹션·계산기 배경(스마트폰 리워드 그래프) 89KB
+│   ├── hero-sedan.jpg         # (이전 다크 테마 히어로 · 미사용 보관)
+│   └── xrp-gold.jpg           # (이전 다크 테마 비주얼 · 미사용 보관)
 ├── shots/               # 데스크톱·모바일 검증 스크린샷
 └── verify.py            # 로컬 검증 스크립트(개발용, 배포 불필요)
 ```
@@ -73,6 +76,21 @@ python3 verify.py   # 1280×800 / 390×844 렌더, 콘솔오류·계산기·폼�
 3. 도메인 확정 후 `config.js`의 `siteUrl`에 `https://...` 입력 → canonical·og:url 자동 생성
 4. `index.html`의 `og:image`, JSON-LD `image`를 절대 URL로 교체
 5. `admin.html`은 검색 노출을 막아 두었지만(`noindex`), 실제 운영에서는 서버 인증 뒤로 옮길 것
+
+## 어드민 관제용 1클릭 복사
+
+- 개인 호출(`call`) 접수 행과 상세 모달에 **[📋 관제용 복사]** 버튼이 있습니다.
+- 누르면 아래 한 줄이 클립보드에 복사되고, 버튼이 1.5초간 **✅ 복사됨**으로 바뀝니다.
+
+  ```
+  [출발지] → [도착지] / 연락처: [전화번호] / 차종·비고: [내용] / 예상요금: [금액]
+  ```
+
+- `차종`은 `data.car`/`data.carType`, `비고`는 `data.memo`를 합쳐 넣고, 없으면 `-`입니다.
+- `예상요금`은 `data.estimateFee`(또는 `fee`·`amount`)가 있으면 `25,000원` 형태로, 없으면 `-`입니다.
+  사이트 호출 폼은 요금을 받지 않으므로 관제에서 확인해 채우는 값입니다.
+- `navigator.clipboard.writeText`가 막히는 환경(HTTP·구형 모바일)에서는 `textarea + execCommand('copy')` fallback으로 동작합니다.
+- 상단에는 전체·대기·완료·포인트 교환 카운트와 함께 **신규(최근 24시간)·개인 호출·법인·포인트 교환** 건수가 표시됩니다.
 
 ## 접수 데이터 흐름 (현재 = 데모)
 
