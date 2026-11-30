@@ -192,7 +192,7 @@
     }
 
     function update() {
-      var fee = clamp(num(avgFee.value), 10000, 500000);
+      var fee = clamp(num(avgFee.value), 15000, 500000);
       var cnt = clamp(num(rides.value), 0, 60);
       var px = clamp(num(price.value), 100, 1000000);
 
@@ -231,12 +231,12 @@
       update();
     });
     avgFeeNum.addEventListener('input', function () {
-      var v = clamp(num(avgFeeNum.value), 10000, 500000);
+      var v = clamp(num(avgFeeNum.value), 15000, 500000);
       avgFee.value = v;
       update();
     });
     avgFeeNum.addEventListener('blur', function () {
-      avgFeeNum.value = clamp(num(avgFeeNum.value), 10000, 500000);
+      avgFeeNum.value = clamp(num(avgFeeNum.value), 15000, 500000);
       update();
     });
     rides.addEventListener('input', update);
