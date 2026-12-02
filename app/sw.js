@@ -6,12 +6,12 @@
    ============================================================ */
 'use strict';
 
-var VERSION = 'daeri-app-v3-20261202-01';
+var VERSION = 'daeri-app-v3-20261202-02';
 var SHELL = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=3.0',
+  './app.js?v=3.0',
   './manifest.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
