@@ -157,6 +157,8 @@ main{flex:1 0 auto;padding:14px 14px 24px;display:block}
 .pointbar{padding:14px 15px 13px;background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFF 100%)}
 .pb-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .pb-main{display:flex;flex-direction:column;gap:1px}
+.sample{font-style:normal;font-size:9px;font-weight:700;letter-spacing:0;color:var(--muted-2);background:#F1F5FB;border:1px solid var(--line);border-radius:5px;padding:1px 5px;vertical-align:1px;margin-left:2px}
+.sample-on{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.3);color:#E2EDFF}
 .pb-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
 .pb-value{display:flex;align-items:baseline;gap:2px;font-size:25px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
 .pb-value i{font-style:normal;font-size:14px;color:var(--blue);font-weight:800}

@@ -6,7 +6,7 @@
    ============================================================ */
 'use strict';
 
-var VERSION = 'daeri-app-v3-20261202-03';
+var VERSION = 'daeri-app-v3-20261202-04';
 var SHELL = [
   './',
   './index.html',
