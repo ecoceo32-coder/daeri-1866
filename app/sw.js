@@ -6,7 +6,7 @@
    ============================================================ */
 'use strict';
 
-var VERSION = 'daeri-app-v2-20261130-01';
+var VERSION = 'daeri-app-v3-20261202-01';
 var SHELL = [
   './',
   './index.html',
@@ -23,12 +23,12 @@ var OFFLINE_HTML =
   '<!doctype html><html lang="ko"><meta charset="utf-8">' +
   '<meta name="viewport" content="width=device-width,initial-scale=1">' +
   '<title>오프라인 · 국가대표 대리운전</title>' +
-  '<body style="margin:0;font-family:-apple-system,\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif;background:#F2F6FB;color:#0B1B33">' +
-  '<div style="max-width:420px;margin:18vh auto;padding:24px;background:#fff;border:1px solid #E6EDF5;border-radius:20px;text-align:center">' +
-  '<p style="font-size:12px;font-weight:800;color:#0A63C9;letter-spacing:.14em;margin:0 0 8px">OFFLINE</p>' +
+  '<body style="margin:0;font-family:-apple-system,\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif;background:#F4F8FD;color:#0F1B2E">' +
+  '<div style="max-width:420px;margin:18vh auto;padding:24px;background:#fff;border:1px solid #E5ECF6;border-radius:20px;text-align:center">' +
+  '<p style="font-size:12px;font-weight:800;color:#1A6DFF;letter-spacing:.14em;margin:0 0 8px">OFFLINE</p>' +
   '<h1 style="font-size:21px;margin:0 0 8px">지금은 오프라인입니다</h1>' +
   '<p style="font-size:13px;line-height:1.7;color:#64748B;margin:0 0 18px">앱 화면을 불러오지 못했지만, 전화는 그대로 걸 수 있습니다.<br>전국 24시간 기사 배정.</p>' +
-  '<a href="tel:1866-0000" style="display:block;padding:16px;border-radius:14px;background:linear-gradient(135deg,#FCC63F,#F59E0B);color:#2B1B02;font-weight:800;text-decoration:none">1866-0000 로 전화하기</a>' +
+  '<a href="tel:1866-0000" style="display:block;padding:16px;border-radius:14px;background:linear-gradient(135deg,#2A7BFF,#1558DA);color:#fff;font-weight:800;text-decoration:none">1866-0000 로 전화하기</a>' +
   '</div></body></html>';
 
 self.addEventListener('install', function (event) {
