@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Sitemap: https://ecoceo32-coder.github.io/daeri-1866/sitemap.xml
