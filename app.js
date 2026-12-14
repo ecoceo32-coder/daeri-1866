@@ -517,6 +517,28 @@
     openModal();
   }
 
+  /* 접수 내용을 대표님 메일·통합 시트로도 보낸다(모든 홈페이지 공용 Google Apps Script 웹앱) */
+  var INTAKE_LABELS = {
+    name: '이름', phone: '연락처', email: '이메일', company: '회사명',
+    from: '출발지', to: '도착지', when: '이용 예정 시각', people: '인원',
+    memo: '요청 사항', volume: '월 예상 이용', tax: '전자세금계산서',
+    points: '교환 신청 포인트', pointsKrw: '포인트 원화 상당', refPrice: '참고 시세',
+    estimateXrp: '예상 XRP 수량', wallet: 'XRP 지갑주소', wallet2: '지갑주소 재확인',
+    tag: '데스티네이션 태그', exchange: '거래소·지갑'
+  };
+
+  function sendToIntake(rec) {
+    if (!window.Intake || !rec || !rec.data) return;
+    var fields = {};
+    Object.keys(rec.data).forEach(function (k) {
+      var v = rec.data[k];
+      if (v === '' || v === null || typeof v === 'undefined') return;
+      fields[INTAKE_LABELS[k] || k] = String(v);
+    });
+    fields['접수번호'] = rec.id;
+    Intake.send('daeri', TYPE_LABEL[rec.type] || '상담 접수', fields);
+  }
+
   function saveAndShow(form, type) {
     var data = readForm(form, type);
     var rec = {
@@ -526,6 +548,7 @@
       createdAt: new Date().toISOString(),
       data: data
     };
+    sendToIntake(rec);
     if (!STORE.add(rec)) {
       toast('브라우저 저장에 실패했습니다. 전화로 접수해 주세요.', 'err');
       return;
