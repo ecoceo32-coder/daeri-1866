@@ -530,6 +530,10 @@
   function sendToIntake(rec) {
     if (!window.Intake || !rec || !rec.data) return;
     var fields = {};
+    var summary = rec.data.memo || (rec.data.from && rec.data.to ? rec.data.from + ' → ' + rec.data.to : '') ||
+      (rec.data.company ? rec.data.company + ' ' + (rec.data.volume || '') : '') ||
+      (rec.data.points ? '포인트 ' + rec.data.points + 'P 교환 신청' : '');
+    if (summary) fields['문의 내용'] = String(summary).trim();
     Object.keys(rec.data).forEach(function (k) {
       var v = rec.data[k];
       if (v === '' || v === null || typeof v === 'undefined') return;
