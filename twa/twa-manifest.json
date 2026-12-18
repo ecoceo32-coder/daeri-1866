@@ -1,0 +1,68 @@
+{
+  "packageId": "kr.daeri1866.app",
+  "host": "ecoceo32-coder.github.io",
+  "name": "국가대표 1866-0000",
+  "launcherName": "1866 대리",
+  "display": "standalone",
+  "themeColor": "#F5F8FD",
+  "themeColorDark": "#0F1B2E",
+  "navigationColor": "#FFFFFF",
+  "navigationColorDark": "#0F1B2E",
+  "navigationDividerColor": "#E5ECF6",
+  "navigationDividerColorDark": "#1E2A3D",
+  "backgroundColor": "#F4F8FD",
+  "enableNotifications": true,
+  "startUrl": "/daeri-1866/app/?src=twa",
+  "iconUrl": "https://ecoceo32-coder.github.io/daeri-1866/app/icons/icon-512.png",
+  "maskableIconUrl": "https://ecoceo32-coder.github.io/daeri-1866/app/icons/icon-512-maskable.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "4.0.0",
+  "appVersionCode": 400,
+  "shortcuts": [
+    {
+      "name": "원터치 호출",
+      "shortName": "호출",
+      "url": "/daeri-1866/app/#home",
+      "chosenIconUrl": "https://ecoceo32-coder.github.io/daeri-1866/app/icons/icon-96.png"
+    },
+    {
+      "name": "적립내역",
+      "shortName": "적립",
+      "url": "/daeri-1866/app/#points",
+      "chosenIconUrl": "https://ecoceo32-coder.github.io/daeri-1866/app/icons/icon-96.png"
+    },
+    {
+      "name": "XRP 교환",
+      "shortName": "XRP",
+      "url": "/daeri-1866/app/#exchange",
+      "chosenIconUrl": "https://ecoceo32-coder.github.io/daeri-1866/app/icons/icon-96.png"
+    },
+    {
+      "name": "법인·VIP",
+      "shortName": "법인",
+      "url": "/daeri-1866/app/#corp",
+      "chosenIconUrl": "https://ecoceo32-coder.github.io/daeri-1866/app/icons/icon-96.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ecoceo32-coder.github.io/daeri-1866/app/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ecoceo32-coder.github.io/daeri-1866/app/",
+  "minSdkVersion": 19,
+  "orientation": "portrait-primary",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "4.0.0"
+}

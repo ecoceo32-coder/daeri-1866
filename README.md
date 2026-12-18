@@ -1,146 +1,69 @@
-# 국가대표 1866-0000 · 리플 주는 대리운전 — 웹사이트 / 웹앱
+# 국가대표 1866-0000 · 리플 주는 대리운전 — 공식 앱(웹앱/PWA) & 앱 소개 페이지
 
-**라이브:** https://ecoceo32-coder.github.io/daeri-1866/ (GitHub Pages · `gh-pages` 브랜치)
-어드민: https://ecoceo32-coder.github.io/daeri-1866/admin.html (데모 잠금 비밀번호 `1866`)
-저장소: https://github.com/ecoceo32-coder/daeri-1866 (public)
+**앱(라이브):** https://ecoceo32-coder.github.io/daeri-1866/app/ (GitHub Pages · `gh-pages` 브랜치)
+**앱 소개 페이지:** https://ecoceo32-coder.github.io/daeri-1866/
+**저장소:** https://github.com/ecoceo32-coder/daeri-1866
 
-`work/wix_my_site_6_분석.md`의 국가대표 대리운전 강점(20년 업력, KB손해보험 100% 가입, 법인 후불·세금계산서, 일일기사·골프·VIP 의전)을 계승하고,
-대표번호 **1866-0000**과 **「리플(XRP) 주는 대리운전」** 브랜딩을 전면에 세운 단일 페이지 사이트 + 접수 웹앱입니다.
+2026-12-19 「대리운전은 무조건 앱으로 만든다. 앱 기준으로 다시 수정해줘」 지시에 따라
+웹 폼 접수 중심 홈페이지를 **공식 앱 랜딩 + 모바일 앱(PWA/TWA) 기준** 구조로 전면 개편했습니다.
 
 ## 구성
 
 ```
-daeri-1866-xrp/
-├── index.html      # 메인 랜딩 + 계산기 + 신청 폼(3탭) + 접수 모달
-├── admin.html      # 데모 어드민(신규/구분별 카운트·접수 목록·검색·상태 변경·CSV·관제용 1클릭 복사)
-├── config.js       # ★ 브랜드명·대표번호·적립률·포인트 가치·참고 시세·첫 이용 보너스
-├── store.js        # localStorage 접수 저장소 (index/admin 공용)
-├── app.js          # 계산기·폼 검증·모달
-├── admin.js        # 어드민 동작 + 백엔드 API 스펙 주석
-├── styles.css      # 공용 스타일 (v2 라이트 톤 · 화이트/스카이그레이 + 오션블루·앰버 포인트)
+daeri-1866/
+├── index.html              # 공식 앱 소개(랜딩) — 앱 열기·설치 안내·기능·화면·요금·약관 링크
+├── styles.css              # 랜딩 스타일 (앱과 같은 화이트·스카이블루)
+├── legal.css               # 약관·정책 문서 공통 스타일
+├── privacy.html            # 개인정보처리방침
+├── terms.html              # 서비스 이용약관
+├── location-terms.html     # 위치기반서비스 이용약관
+├── account-deletion.html   # 계정 및 데이터 삭제 안내 (스토어 데이터 삭제 URL)
+├── img/app-*.png           # 앱 화면 스크린샷 (랜딩용, 780×1688)
+├── app/                    # ★ 공식 앱 (PWA · TWA 패키징 대상)
+│   ├── index.html          #   5탭: 첫화면(원터치 호출·요금)·이용내역·적립내역·XRP교환·법인/VIP
+│   ├── app.js / styles.css #   앱 로직·스타일 (v4.0)
+│   ├── manifest.json       #   PWA 매니페스트 (icons 48~512, maskable, screenshots, shortcuts)
+│   ├── sw.js               #   서비스워커 v4 (앱 셸 오프라인 캐시)
+│   ├── icons/              #   아이콘 48·72·96·144·192·384·512 · maskable 512 · apple-touch
+│   ├── shots/              #   manifest screenshots (780×1688)
+│   └── img/                #   앱 히어로 이미지
+├── .well-known/assetlinks.json  # TWA Digital Asset Links (지문 자리표시자)
+├── twa/                    # Bubblewrap 설정(twa-manifest.json) + 절차 README
+├── sitemap.xml / robots.txt / llms.txt
 ├── favicon.svg
-├── robots.txt / .nojekyll
-├── img/
-│   ├── hero-bright-drive.jpg  # 히어로(밝은 해안 고속도로·화이트 세단) 175KB
-│   ├── service-chauffeur.jpg  # 서비스 섹션(문을 열어 주는 전문 기사) 134KB
-│   ├── xrp-reward-light.jpg   # 적립 섹션·계산기 배경(스마트폰 리워드 그래프) 89KB
-│   ├── hero-sedan.jpg         # (이전 다크 테마 히어로 · 미사용 보관)
-│   └── xrp-gold.jpg           # (이전 다크 테마 비주얼 · 미사용 보관)
-├── shots/               # 데스크톱·모바일 검증 스크린샷
-└── verify.py            # 로컬 검증 스크립트(개발용, 배포 불필요)
+└── (레거시) admin.html / admin.js / store.js / config.js / app.js / intake.js
+            — 구 웹 폼 접수(로컬 저장소 데모)용 잔여 파일. 랜딩·앱에서는 사용하지 않음.
 ```
 
-## 브랜드·정책 값 바꾸기
+## 앱 핵심 기능 (2026-12-19 v4.0)
 
-`config.js` 한 파일만 고치면 사이트 전체(히어로·요약표·계산기·FAQ·폼 안내)와 어드민에 반영됩니다.
+- **원터치 호출** — 첫 화면 상단 버튼. 최근 도착지가 있으면 그대로 확인 시트를 열고, 없으면 도착지 입력으로 안내. 호출 시 도착지를 기기에 저장.
+- **예상 요금 계산** — 서울 15,000원~ / 경기 20,000원~, 거리(1~50km), 심야 20%(22~04시), 빠른·일반·실속 3단, 요금 조정.
+- **10% 포인트 적립** — 현금 결제 시 이용요금의 10%, 첫 이용 20,000P, 1P = 1원, 적립금 사용.
+- **XRP 교환** — 10,000P부터, 참고 시세, 지갑주소·데스티네이션 태그, 문자·복사·전화 신청.
+- **이용내역** — 최근 이용 내역, 다시 부르기, 주문 복사.
+- **법인·VIP** — 월 후불·세금계산서 상담 내용 문자·복사·전화.
+- **앱 설치** — Chrome `beforeinstallprompt` → 설치, 미지원·iOS는 설치 안내 시트. `?install=1`로 설치 안내 바로 열기 지원.
+- **약관** — 앱 푸터·드로어에서 개인정보처리방침·이용약관·위치기반서비스 이용약관·계정 및 데이터 삭제 안내 링크.
 
-```js
-rewards: {
-  ratePercent: 10,          // 현금 이용 시 이용요금의 10% 적립
-  firstBonusPoints: 20000,  // 첫 이용 보너스
-  pointKrwValue: 1,         // 1P = 1원 가치 (포인트 기준)
-  minConvertPoints: 10000,  // 최소 교환 신청 포인트 (1만 원 상당)
-  xrpKrwPrice: 3000         // 계산기 참고 시세(원/XRP) — 실제 교환은 신청 시점 시세
-}
-```
+## 배포
 
-### 디자인 톤 (2026-11-29 v2 · 라이트 리뉴얼)
-
-Wix 시안(`attachments/2026-11-29/wix_my_site_6_desktop.png`)의 밝은 분위기에 맞춰 다크 테마에서 라이트 톤으로 전면 개편했습니다.
-
-| 역할 | 값 |
-| --- | --- |
-| 배경 | `#FFFFFF` / 섹션 교차 `#F4F8FB` |
-| 본문 텍스트 | `#1B2A41` · 제목 `#0B2545` · 보조 `#5D7189` |
-| 메인 포인트 (오션블루) | `#0284C7` / `#0EA5E9` |
-| 서브 포인트 (앰버 · 전화 CTA) | `#D97706` / `#F59E0B` |
-| 경계선 | `#E3EAF2` |
-
-- 히어로: `img/hero-bright-drive.jpg`(해안 고속도로·화이트 세단) + 좌측 화이트 그라데이션으로 텍스트 대비 확보
-- 적립 섹션: `img/xrp-reward-light.jpg` / 서비스 섹션: `img/service-chauffeur.jpg` — 섹션 머리와 나란히 배치(`.split-head`)
-- 색·간격은 `styles.css` 상단 `:root` 변수만 바꾸면 전체에 반영됩니다. 기능 ID·이벤트는 변경하지 않았습니다.
-
-### 요금·적립 안내 멘트 (2026-11-30 반영)
-
-- **전국 어디서나 24시간 기사 배정** — 히어로 배지·핵심 안내 밴드·신뢰 스트립·요약표·FAQ에 반영(기존 ‘서울·경기 전 지역’ 문구 대체)
-- **요금 15,000원부터(기본/서울 기준)** / **경기 20,000원부터** — 히어로, 히어로 아래 핵심 안내 밴드(`.keyband`), 요약표, 서비스 카드, 계산기 안내문, JSON-LD `priceRange`·`makesOffer`, `config.js` `pricing` 반영
-- **현금 이용 시 10% 적립** — 적립 문구는 모두 ‘현금 이용(결제) 시’ 기준으로 통일. 카드·법인 후불의 적립률은 문구에 넣지 않고, 법인 FAQ는 “계약 시 적립 조건 협의”로 표기
-
-### 포인트 ↔ XRP 정책 (2026-11-29 확정 방향)
-
-- **평소 적립은 포인트만**: 현금 이용 시 이용요금의 10% + 첫 이용 20,000P를 모두 `P`로 적립. `1P = 1원 가치`.
-- **XRP 교환은 나중에 신청**: 모아 둔 포인트를 교환 신청할 때, **신청 시점(접수일)의 XRP 시세**로 환산해 지급.
-  `교환 XRP = 포인트 × pointKrwValue ÷ 신청 시점 XRP 시세(원)` — 예) 20,000P ÷ 3,000원 = 약 6.67 XRP
-- 계산기의 메인 숫자는 **적립 포인트**이고, XRP는 `참고: 입력 시세 기준 약 X.XX XRP`로 부가 표시만 합니다.
-- 그래서 `1P = 1XRP` 같은 고정 비율 문구는 사이트 어디에도 없습니다(verify.py가 검사).
-
-## 로컬 실행
+GitHub Pages(`gh-pages` 브랜치)가 라이브입니다. 수정 후 `main`과 `gh-pages`를 함께 푸시합니다.
 
 ```bash
-cd work/daeri-1866-xrp
-python3 -m http.server 8000
-# http://localhost:8000/          → 사이트
-# http://localhost:8000/admin.html → 데모 어드민 (비밀번호 1866)
+git add -A && git commit -m "..."
+git push origin main
+git push origin main:gh-pages --force   # gh-pages = main 과 동일 트리
 ```
 
-자동 검증(선택, 개발 환경에 playwright 필요):
+## TWA(Play 스토어) 준비
 
-```bash
-python3 verify.py   # 1280×800 / 390×844 렌더, 콘솔오류·계산기·폼·어드민 점검, shots/ 갱신
-```
+`twa/README.md` 참고 — 서명 키 → SHA-256 지문을 `.well-known/assetlinks.json`·`twa/twa-manifest.json`에 반영 → 도메인 루트에서 assetlinks 서비스(자체 도메인 연결 권장) → `bubblewrap init && bubblewrap build`.
 
-## 배포 (GitHub Pages 등)
+## 브랜드·정책 값
 
-모든 경로가 상대경로(`./`)라서 폴더를 그대로 올리면 동작합니다.
-
-1. 저장소 생성 후 `index.html`, `admin.html`, `config.js`, `store.js`, `app.js`, `admin.js`, `styles.css`, `favicon.svg`, `.nojekyll`, `robots.txt`, `img/` 를 루트에 업로드
-2. Settings → Pages → Branch `main` / `root` 지정
-3. 도메인 확정 후 `config.js`의 `siteUrl`에 `https://...` 입력 → canonical·og:url 자동 생성
-4. `index.html`의 `og:image`, JSON-LD `image`를 절대 URL로 교체
-5. `admin.html`은 검색 노출을 막아 두었지만(`noindex`), 실제 운영에서는 서버 인증 뒤로 옮길 것
-
-## 어드민 관제용 1클릭 복사
-
-- 개인 호출(`call`) 접수 행과 상세 모달에 **[📋 관제용 복사]** 버튼이 있습니다.
-- 누르면 아래 한 줄이 클립보드에 복사되고, 버튼이 1.5초간 **✅ 복사됨**으로 바뀝니다.
-
-  ```
-  [출발지] → [도착지] / 연락처: [전화번호] / 차종·비고: [내용] / 예상요금: [금액]
-  ```
-
-- `차종`은 `data.car`/`data.carType`, `비고`는 `data.memo`를 합쳐 넣고, 없으면 `-`입니다.
-- `예상요금`은 `data.estimateFee`(또는 `fee`·`amount`)가 있으면 `25,000원` 형태로, 없으면 `-`입니다.
-  사이트 호출 폼은 요금을 받지 않으므로 관제에서 확인해 채우는 값입니다.
-- `navigator.clipboard.writeText`가 막히는 환경(HTTP·구형 모바일)에서는 `textarea + execCommand('copy')` fallback으로 동작합니다.
-- 상단에는 전체·대기·완료·포인트 교환 카운트와 함께 **신규(최근 24시간)·개인 호출·법인·포인트 교환** 건수가 표시됩니다.
-
-## 접수 데이터 흐름 (현재 = 데모)
-
-- 사이트 폼 제출 → `localStorage['daeri1866.requests.v1']`에 저장 → 접수번호 발급 → 확인 모달
-- `admin.html`이 같은 브라우저 저장소를 읽어 목록/상태를 보여 줌
-- 따라서 **다른 기기·다른 방문자의 접수는 서로 보이지 않습니다.** 실제 서비스 전에는 백엔드 필요
-
-### 백엔드 API 스펙 (admin.js 상단 주석과 동일)
-
-| 메서드 | 경로 | 용도 |
-|---|---|---|
-| GET | `/api/requests?type=&status=&q=&page=&size=` | 목록·검색 |
-| POST | `/api/requests` | 사이트 폼 접수(서버 채번) |
-| PATCH | `/api/requests/:id` | 상태 변경 `{status:'paid'|'pending'}` |
-| DELETE | `/api/requests/:id` | 삭제 |
-| GET | `/api/requests/export` | CSV |
-
-모든 요청에 관리자 인증(세션 또는 `Authorization: Bearer <token>`)이 필요합니다.
-
-## 확인이 필요한 값 (게시 전)
-
-- **1866-0000** 번호의 실제 개통·연결 여부
-- 상호·대표자·사업자등록번호·주소 (분석 문서의 `(주)국가대표 / 김성환 / 599-86-02759 / 서울특별시 노원구 동일로207길 23, 4층 414호`)
-- 적립률 10%(현금 이용 기준)·첫 이용 20,000P·1P=1원 가치·최소 10,000P·교환은 신청 시점 시세 정산·지급 소요(영업일 1~3일) 등 정책 문구
-- 기본(서울) 15,000원~ / 경기 20,000원~ 요금 기준, 전국 24시간 배차 범위
-
-## 접근성·SEO
-
-- `word-break: keep-all`, h1→h2 구조, 모든 이미지 대체텍스트, 폼 label 연결, 키보드 탭 전환(←/→), 모달 포커스 트랩
-- JSON-LD `LocalBusiness` + `FAQPage`, OG/Twitter 카드, `format-detection: telephone=yes`, `tel:1866-0000` 링크(헤더·히어로·모바일 하단바·푸터)
-- `prefers-reduced-motion` 대응
+- 상호 (주)국가대표 · 대표 김성환 · 사업자등록번호 599-86-02759 · 서울특별시 노원구 동일로207길 23, 4층 414호 · 대표번호 1866-0000
+- 포인트: 현금 이용 시 이용요금의 10% 적립, 첫 이용 20,000P, 1P = 1원 가치, 최소 교환 10,000P, 교환 신청 접수일 XRP 시세로 환산, 영업일 1~3일 지급, 참고 시세 3,000원/XRP.
+- 요금: 서울 15,000원부터, 경기 20,000원부터, 심야(22~04시) 20% 할증, 탁송 서울·경기 25,000원부터.
+- 적립은 현금 결제 기준이며 카드·법인 후불은 계약 시 협의.
+- 법률 문서의 시행일은 2026-12-19(버전 1.0)이며, 출시 전 대표 검토가 필요합니다.

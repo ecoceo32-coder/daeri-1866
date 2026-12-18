@@ -27,7 +27,7 @@ var CONFIG = {
     saver:  { label: '실속 호출', wait: '약 10분', factor: 0.88 }
   },
   rewards: { rate: 10, minPoints: 10000, firstBonus: 20000, xrpRef: 3000, available: 20000 },
-  storage: { install: 'daeri.install.dismissed.v3' }
+  storage: { install: 'daeri.install.dismissed.v3', lastDest: 'daeri.lastDest.v1' }
 };
 
 var state = {
@@ -310,6 +310,18 @@ var INFO = {
       '</ul>' +
       '<p class="hl">앱은 참고용이며, 실제 접수·배차는 1866-0000 전화로 확정됩니다.</p>'
   },
+  install: {
+    title: '앱 설치 안내',
+    html:
+      '<h3>홈 화면에 추가하면 앱처럼 열립니다</h3>' +
+      '<ul class="step-list">' +
+      '<li><i>01</i><span><b>안드로이드 (Chrome)</b><br>오른쪽 위 메뉴(⋮)에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.</span></li>' +
+      '<li><i>02</i><span><b>아이폰 (Safari)</b><br>아래 <b>공유</b> 버튼을 누르고 <b>홈 화면에 추가</b>를 선택합니다.</span></li>' +
+      '<li><i>03</i><span><b>홈 화면의 1866 대리 아이콘</b><br>주소창 없이 전체 화면으로 열립니다.</span></li>' +
+      '</ul>' +
+      '<p class="hl">Google Play · App Store 정식 출시 준비 중입니다.</p>' +
+      '<p>설치는 무료이며, 위치 권한은 출발지 자동 설정에만 사용합니다.</p>'
+  },
   tow: {
     title: '탁송 접수 안내',
     html:
@@ -380,7 +392,55 @@ function openOrder() {
   var sms = $('#sSms');
   if (sms) sms.href = smsHref(buildOrderText());
 
+  try {
+    if (state.dest.trim()) localStorage.setItem(CONFIG.storage.lastDest, state.dest.trim());
+  } catch (e) { /* 저장소를 쓸 수 없으면 넘어간다 */ }
+  updateOneTouch();
+
   openOverlay('order');
+}
+
+/* ---------------- 원터치 호출 ---------------- */
+function lastDest() {
+  try { return (localStorage.getItem(CONFIG.storage.lastDest) || '').trim(); } catch (e) { return ''; }
+}
+function updateOneTouch() {
+  var sub = $('#otSub');
+  if (!sub) return;
+  var ld = lastDest();
+  if (state.dest.trim()) sub.textContent = state.dest.trim() + ' · 바로 호출';
+  else if (ld) sub.textContent = ld + ' · 최근 도착지로 호출';
+  else sub.textContent = '도착지를 입력하면 한 번에 호출';
+}
+function oneTouch() {
+  if (!state.dest.trim()) {
+    var ld = lastDest();
+    if (ld) {
+      state.dest = ld;
+      var d = $('#dest');
+      if (d) d.value = ld;
+      state.when = 'now';
+      $$('[data-when]').forEach(function (x) {
+        var on = x.getAttribute('data-when') === 'now';
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-checked', String(on));
+      });
+      var row = $('#reserveRow');
+      if (row) row.hidden = true;
+      renderFare();
+      toast('최근 도착지로 불러왔습니다.');
+    } else {
+      toast('도착지를 먼저 입력해 주세요. 다음부터는 원터치로 호출됩니다.');
+      var dest = $('#dest');
+      if (dest) {
+        dest.focus();
+        var places = dest.closest('.places');
+        if (places) places.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+  }
+  openOrder();
 }
 
 /* ---------------- 교환 시트 ---------------- */
@@ -591,7 +651,7 @@ function bind() {
   /* 출발·도착 */
   var origin = $('#origin'), dest = $('#dest');
   if (origin) origin.addEventListener('input', function () { state.origin = origin.value; });
-  if (dest) dest.addEventListener('input', function () { state.dest = dest.value; });
+  if (dest) dest.addEventListener('input', function () { state.dest = dest.value; updateOneTouch(); });
 
   $$('#destChips [data-dest]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -629,6 +689,9 @@ function bind() {
   });
 
   /* 호출 */
+  var ot = $('#btnOneTouch');
+  if (ot) ot.addEventListener('click', oneTouch);
+
   var order = $('#btnOrder');
   if (order) order.addEventListener('click', function () {
     if (!state.dest.trim()) {
@@ -771,7 +834,7 @@ function renderVia() {
       '<span class="dot" style="background:#8FA3BF"></span>' +
       '<label class="pl-body"><span class="pl-label">경유지 ' + (i + 1) + '</span>' +
       '<input type="text" placeholder="경유지를 입력하세요" value="' + escapeAttr(v) + '"></label>' +
-      '<button type="button" class="mini-remove" aria-label="경유지 삭제">✕</button>';
+      '<button type="button" class="mini-remove" aria-label="경유지 삭제">×</button>';
     var input = $('input', wrap);
     input.addEventListener('input', function () { state.via[i] = input.value; });
     $('.mini-remove', wrap).addEventListener('click', function () {
@@ -855,12 +918,22 @@ function bindInstall() {
     } else if (isStandalone()) {
       toast('이미 앱으로 실행 중입니다.');
     } else {
-      toast(/iPad|iPhone|iPod/.test(navigator.userAgent)
-        ? 'Safari 공유 버튼 → "홈 화면에 추가"를 눌러 주세요.'
-        : '브라우저 메뉴(⋮) → "앱 설치" 또는 "홈 화면에 추가"를 눌러 주세요.');
+      openInfo('install');
     }
   }
   if (topBtn) topBtn.addEventListener('click', go);
+
+  // 소개 페이지의 "앱 설치하기" 링크(?install=1)로 들어온 경우
+  if (/[?&]install=1/.test(location.search)) {
+    setTimeout(function () {
+      if (isStandalone()) { toast('이미 앱으로 실행 중입니다.'); return; }
+      if (deferredPrompt) {
+        try { deferredPrompt.prompt(); } catch (e) { openInfo('install'); }
+      } else {
+        openInfo('install');
+      }
+    }, 500);
+  }
 }
 
 /* ---------------- 시작 ---------------- */
@@ -869,6 +942,7 @@ document.addEventListener('DOMContentLoaded', function () {
   renderFare();
   renderPoints();
   renderExchange();
+  updateOneTouch();
   setScreen(screenFromHash(), { push: false, scroll: false });
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

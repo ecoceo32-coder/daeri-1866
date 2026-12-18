@@ -6,16 +6,17 @@
    ============================================================ */
 'use strict';
 
-var VERSION = 'daeri-app-v3-20261202-04';
+var VERSION = 'daeri-app-v4-20261219-01';
 var SHELL = [
   './',
   './index.html',
-  './styles.css?v=3.0',
-  './app.js?v=3.0',
+  './styles.css?v=4.0',
+  './app.js?v=4.0',
   './manifest.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
   './img/hero-bright-drive.jpg'
 ];
 
@@ -61,6 +62,10 @@ self.addEventListener('fetch', function (event) {
 
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // 앱 범위(…/app/) 밖의 요청 — 약관·소개 페이지 등은 서비스워커가 가로채지 않는다
+  var scopePath = new URL(self.registration.scope).pathname;
+  if (url.pathname.indexOf(scopePath) !== 0) return;
 
   // 문서(화면 이동): 네트워크 우선 → 캐시 → 오프라인 안내
   if (req.mode === 'navigate') {
